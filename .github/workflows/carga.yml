@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Levantar todo
         run: |
           # Maven Central a veces devuelve 502: un reintento antes de dar el build por fallado
