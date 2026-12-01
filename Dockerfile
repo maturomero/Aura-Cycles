@@ -15,7 +15,7 @@ RUN (mvn -q -B package -DskipTests || mvn -q -B -s /root/espejo.xml package -Dsk
      || mvn -q -B -s /root/espejo.xml org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy -Dartifact=com.mysql:mysql-connector-j:9.1.0 -DoutputDirectory=/drivers)
 
 # Etapa 2: WildFly 39 (Jakarta EE 10) configurado con docker/wildfly/configurar.cli
-FROM quay.io/wildfly/wildfly:39.0.1.Final-2-jdk21
+FROM quay.io/wildfly/wildfly:42.0.0.Final-1-jdk21
 COPY --from=build --chown=jboss:root /drivers/mysql-connector-j-9.1.0.jar /tmp/mysql-connector-j.jar
 COPY --chown=jboss:root docker/wildfly/configurar.cli /tmp/configurar.cli
 RUN /opt/jboss/wildfly/bin/jboss-cli.sh --file=/tmp/configurar.cli \
