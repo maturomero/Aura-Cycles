@@ -67,7 +67,9 @@ public class AIGateway {
             return s;
         } catch (RuntimeException e) {
             // Caido, lento, respuesta rota o fuera del contrato: el moderador trabaja como siempre
-            LOG.warning(() -> "[IA] resena " + resena.getId() + " sin sugerencia (" + e.getClass().getSimpleName() + ")");
+            // El motivo (por ejemplo "El modelo respondio 429") ayuda a diagnosticar; nunca lleva el texto de la resena
+            LOG.warning(() -> "[IA] resena " + resena.getId() + " sin sugerencia (" + e.getClass().getSimpleName()
+                    + ": " + e.getMessage() + ")");
             return SugerenciaIA.sinIA();
         }
     }
