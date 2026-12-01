@@ -58,7 +58,8 @@ jobs:
 
       - name: Codigo duplicado (jscpd, maximo 3 %)
         run: |
-          npx -y jscpd@4.0.5 src/main --min-tokens 50 --threshold 3 --reporters console,json --output target/jscpd --silent
+          npm ci --ignore-scripts --no-audit --no-fund --prefix herramientas
+          herramientas/node_modules/.bin/jscpd src/main --min-tokens 50 --threshold 3 --reporters console,json --output target/jscpd --silent
           python3 -c "import json; t=json.load(open('target/jscpd/jscpd-report.json'))['statistics']['total']; print(f\"::notice title=Duplicacion::{t['percentage']}% de lineas duplicadas ({t['duplicatedLines']} de {t['lines']})\")"
 
       - name: Resumen
@@ -122,10 +123,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: e2e/requirements.txt
+          cache-dependency-path: e2e/requirements.lock
       - name: Playwright
         run: |
-          pip install -r e2e/requirements.txt
+          pip install --only-binary :all: --require-hashes -r e2e/requirements.lock
           # Lo unico que baja --with-deps en este runner son fuentes: si apt no llega a Ubuntu en 2 min, se sigue sin ellas
           timeout 120 python -m playwright install --with-deps chromium || python -m playwright install chromium
 
@@ -141,7 +142,9 @@ jobs:
       # Coleccion Postman versionada en el repo: cada endpoint con un caso de exito y uno de error.
       # Va antes de Playwright: la prueba de fuerza bruta de los E2E deja el login bloqueado unos minutos
       - name: API con Newman (coleccion Postman)
-        run: npx --yes newman@6 run postman/AuraCycles.postman_collection.json --insecure --reporters cli,junit --reporter-junit-export newman-resultados.xml
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix herramientas
+          herramientas/node_modules/.bin/newman run postman/AuraCycles.postman_collection.json --insecure --reporters cli,junit --reporter-junit-export newman-resultados.xml
 
       - name: E2E (Playwright)
         if: always()
@@ -203,10 +206,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: e2e/requirements.txt
+          cache-dependency-path: e2e/requirements.lock
       - name: Playwright (para loguearse antes del escaneo)
         run: |
-          pip install -r e2e/requirements.txt
+          pip install --only-binary :all: --require-hashes -r e2e/requirements.lock
           # Lo unico que baja --with-deps en este runner son fuentes: si apt no llega a Ubuntu en 2 min, se sigue sin ellas
           timeout 120 python -m playwright install --with-deps chromium || python -m playwright install chromium
 

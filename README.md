@@ -443,10 +443,10 @@ hash. bcrypt es lento a propósito: unas 250 ms por intento.
 | DAST con ZAP (pasivo) | con la app levantada: `seguridad/zap.sh` | 0 High, y cada Medium justificado en `seguridad/zap-justificadas.tsv` |
 | DAST con ZAP (activo con sesión) | con la app levantada: `seguridad/zap-activo.sh` (unos 6 minutos por usuario) | lo mismo |
 | DAST con ZAP sobre la API (activo, con JWT de cliente y de moderador) | con la app levantada: `seguridad/zap-api.sh` | lo mismo |
-| API con Postman | con la app levantada: `npx newman run postman/AuraCycles.postman_collection.json --insecure` | cada endpoint con un caso de éxito y uno de error |
+| API con Postman | con la app levantada: `npm ci --ignore-scripts --prefix herramientas` y después `herramientas/node_modules/.bin/newman run postman/AuraCycles.postman_collection.json --insecure` | cada endpoint con un caso de éxito y uno de error |
 | Contrato OpenAPI | dentro de los E2E: `e2e/test_8_contrato.py` | cada respuesta cumple `docs/api/openapi.yaml` |
 | Evaluación de la IA (20 casos) | `mvn test -Dtest=EvaluacionIATest`, informe en `target/ia/evaluacion.md`. Contra el modelo real: `IA_EVAL_REAL=true IA_API_KEY=... mvn test -Dtest=EvaluacionIATest` | 80 % de aciertos y ninguna aprobación indebida |
-| Código duplicado | `npx jscpd@4.0.5 src/main --min-tokens 50 --threshold 3` | 3 % como máximo |
+| Código duplicado | `herramientas/node_modules/.bin/jscpd src/main --min-tokens 50 --threshold 3` | 3 % como máximo |
 | Carga con k6 | con la app levantada: `carga/correr.sh` (pantallas) y `carga/correr.sh carga-api.js` (API) | 50 usuarios, 5 min, p95 < 500 ms y < 1 % de errores |
 | Estilo | `mvn validate` (Checkstyle, también corre en cada build) | 0 violaciones |
 | Secretos | `docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo` | nada encontrado en todo el historial |

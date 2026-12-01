@@ -6,6 +6,7 @@ import jakarta.inject.Inject;
 import jakarta.json.Json;
 import jakarta.json.JsonNumber;
 import jakarta.json.JsonObject;
+import jakarta.json.JsonReader;
 import java.io.StringReader;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -104,7 +105,10 @@ public class AIGateway {
     }
 
     static SugerenciaIA interpretar(String respuesta) {
-        JsonObject json = Json.createReader(new StringReader(respuesta.strip())).readObject();
+        JsonObject json;
+        try (JsonReader lector = Json.createReader(new StringReader(respuesta.strip()))) {
+            json = lector.readObject();
+        }
         String sugerencia = json.getString("sugerencia");
         String motivo = json.getString("motivo");
         JsonNumber numero = json.getJsonNumber("confianza");

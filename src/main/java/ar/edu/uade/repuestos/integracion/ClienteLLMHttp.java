@@ -3,6 +3,7 @@ package ar.edu.uade.repuestos.integracion;
 import jakarta.enterprise.context.Dependent;
 import jakarta.json.Json;
 import jakarta.json.JsonObject;
+import jakarta.json.JsonReader;
 import java.io.StringReader;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -45,8 +46,10 @@ public class ClienteLLMHttp implements ClienteLLM {
             if (r.statusCode() != 200) {
                 throw new IllegalStateException("El modelo respondio " + r.statusCode());
             }
-            JsonObject json = Json.createReader(new StringReader(r.body())).readObject();
-            return json.getJsonArray("content").getJsonObject(0).getString("text");
+            try (JsonReader lector = Json.createReader(new StringReader(r.body()))) {
+                JsonObject json = lector.readObject();
+                return json.getJsonArray("content").getJsonObject(0).getString("text");
+            }
         } catch (java.io.IOException e) {
             throw new IllegalStateException("El modelo no respondio", e);
         } catch (InterruptedException e) {
