@@ -1,4 +1,7 @@
-"""Eje C: se apaga el broker durante la demo y se vuelve a levantar."""
+"""Eje C: se apaga el broker durante la demo y se vuelve a levantar; DLQ y reproceso."""
+import pathlib
+import subprocess
+
 from playwright.sync_api import Error as ErrorDelNavegador
 
 from conftest import aprobar, comprar, compose, esperar, modo_mp, pedir_devolucion, sql, ultima_venta
@@ -64,4 +67,40 @@ def test_un_mensaje_pendiente_sobrevive_al_reinicio_del_broker(abrir):
 
     # El mensaje no se perdio con el broker apagado: al volver se reentrega y el reembolso sale una sola vez
     assert esperar(lambda: sql(f"select estado from devolucion where id={dev}") == "REEMBOLSADA", 120, 2)
+    assert sql(f"select stock_repuesto, resolucion_avisada from devolucion where id={dev}") == "1\t1"
+
+
+def _en_dlq():
+    r = compose("exec", "-T", "artemis", "/var/lib/artemis-instance/bin/artemis", "queue", "stat", "--silent",
+                "--url", "tcp://localhost:61616", "--queueName", "DLQ.jms.topic.topico.devoluciones", "--maxColumnSize", "-1")
+    for linea in r.stdout.splitlines():
+        celdas = [c.strip() for c in linea.strip().strip("|").split("|")]
+        if celdas and celdas[0] == "DLQ.jms.topic.topico.devoluciones":
+            return int(celdas[3])
+    return 0
+
+
+def test_el_reembolso_que_falla_diez_veces_va_a_la_dlq_y_se_puede_reprocesar(abrir):
+    carlos = abrir("carlos@mail.com")
+    comprar(carlos, 2)
+    carlos.click("#pagar")
+    carlos.wait_for_load_state()
+    codigo = pedir_devolucion(carlos, ultima_venta(2)[0], "NO_COMPATIBLE", "no entra en el cuadro")
+    dev = int(codigo[4:])
+    en_dlq_antes = _en_dlq()
+
+    mod = abrir("mod@mail.com")
+    modo_mp("error")
+    try:
+        _aprobar(mod, codigo)
+        # 10 intentos cada 10 s y despues la DLQ; la devolucion queda aprobada, sin reembolso
+        assert esperar(lambda: _en_dlq() == en_dlq_antes + 1, 180, 5)
+        assert sql(f"select estado from devolucion where id={dev}") == "APROBADA"
+        assert "AMQ154004" in compose("logs", "--since", "5m", "app").stdout
+    finally:
+        modo_mp("normal")
+
+    script = pathlib.Path(__file__).resolve().parent.parent / "demo" / "reprocesar-dlq.sh"
+    subprocess.run([str(script)], check=True, capture_output=True, text=True)
+    assert esperar(lambda: sql(f"select estado from devolucion where id={dev}") == "REEMBOLSADA", 60, 2)
     assert sql(f"select stock_repuesto, resolucion_avisada from devolucion where id={dev}") == "1\t1"
