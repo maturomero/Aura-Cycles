@@ -1,6 +1,6 @@
 # Qué se muestra en cada entrega
 
-Grupo 3 · exponemos 13/11 a las 09:00, 20/11 a las 10:00 y la final el 27/11 a las 09:20. Todo se muestra andando con `docker compose up --build`.
+Grupo 3 · expusimos el 13/11 y el 20/11; la entrega final es el viernes 4/12. Todo se muestra andando con `docker compose up --build`.
 
 ## 2.ª entrega · viernes 13/11
 
@@ -41,7 +41,39 @@ Guion sugerido (todo levantado antes de entrar):
 5. La sugerencia de la IA en Reseñas pendientes y `AIGateway` en el código (3 min).
 6. La última corrida del CI con el resumen de cobertura, y `docs/pruebas/` y el manual (5 min).
 
-## Entrega final: prueba del sistema
+## Entrega final · viernes 4/12
+
+Sistema integrado completo sobre el tag `v1.0-final` en `main` (el mismo commit que `v1.0-testing`).
+
+En Teams, antes del horario:
+
+| Archivo | Qué es |
+|---|---|
+| `AuraCycles_Documentacion_Final.pdf` | El sistema completo: condiciones E1 a E8, lo corregido de la 2.ª entrega, arquitectura con la tabla stateful/stateless, integraciones, patrones, seguridad, IA, datos, CI y limitaciones |
+| `Clase15_Grupo3_AuraCycles_Testing.pdf` | Prueba del sistema (sección siguiente) |
+| `AuraCycles_Manual_de_Usuario.pdf` | `docs/manual-de-usuario.md` |
+| `AuraCycles_Declaracion_Uso_IA.pdf` | `docs/declaracion-ia.md` |
+| `AuraCycles_Presentacion_Final.pdf` | La presentación, con partes para los cinco |
+| Enlaces | Repositorio, Jira (proyecto AUR) y SonarCloud |
+
+Lo que marcó la devolución de la 2.ª entrega y dónde quedó:
+
+| Punto | Dónde está |
+|---|---|
+| Q2 Estilo | Checkstyle en la fase validate (`checkstyle.xml`) |
+| D3 Migraciones | Flyway, `sql/migraciones/V1` a `V4` |
+| R4 Contrato OpenAPI | `e2e/test_8_contrato.py` contra la API real, en el CI |
+| A4 Stateful / stateless | Documentación final, sección 6.1 |
+| M3 Versión y correlationId | `ServicioDeModeracion` y los tres MDB del tópico |
+| O4 Salud | `GET /api/v1/salud` (`SaludRecurso`, `ServicioDeSalud`) |
+| P7 Circuit breaker | `integracion/CircuitoDelProveedor` |
+| DC4 Cifras | Todas de una sola corrida del CI |
+| Q3 SonarCloud | Paso del CI con espera del Quality Gate |
+| SG10 Dependabot | `.github/dependabot.yml` |
+
+Guion de la demo: el de la sección siguiente.
+
+## Prueba del sistema
 
 Prueba del sistema sobre el tag `v1.0-testing`. QA: Matías Romero (`AUR-260`). El detalle está en el documento de testing (`Clase15_Grupo3_AuraCycles_Testing.pdf`), en `docs/pruebas/plan-de-pruebas.md` y en `docs/pruebas/trazabilidad.md`.
 
