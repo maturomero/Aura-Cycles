@@ -94,7 +94,7 @@ Salida (para dar por aprobada la versión del tag):
 | Pipeline | 15 minutos o menos |
 | Defectos | ninguno Bloqueante ni Crítico abierto; Mayor, a lo sumo 3 abiertos con workaround |
 
-Los resultados de cada umbral están en el informe de ejecución del documento de testing (`Clase15_Grupo3_AuraCycles_Testing.pdf`).
+Los resultados de cada umbral están en el informe de ejecución del documento de testing (`EntregaFinal_Grupo3_AuraCycles_Testing.pdf`).
 
 ## 6. Quién prueba qué
 

@@ -43,7 +43,7 @@ Guion sugerido (todo levantado antes de entrar):
 
 ## Entrega final: prueba del sistema
 
-Prueba del sistema sobre el tag `v1.0-testing`. QA: Matías Romero (`AUR-260`). El detalle está en el documento de testing (`Clase15_Grupo3_AuraCycles_Testing.pdf`), en `docs/pruebas/plan-de-pruebas.md` y en `docs/pruebas/trazabilidad.md`.
+Prueba del sistema sobre el tag `v1.0-testing`. QA: Matías Romero (`AUR-260`). El detalle está en el documento de testing (`EntregaFinal_Grupo3_AuraCycles_Testing.pdf`), en `docs/pruebas/plan-de-pruebas.md` y en `docs/pruebas/trazabilidad.md`.
 
 | Condición | Cómo se verifica |
 |---|---|
