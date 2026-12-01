@@ -39,7 +39,7 @@ jobs:
           docker compose build || { sleep 20; docker compose build; }
           docker compose up -d
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
