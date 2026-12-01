@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -63,6 +64,22 @@ class ServicioDeVentasTest {
         assertEquals(0, new BigDecimal("140400.00").compareTo(v.getImporte()));
         assertEquals(EstadoVenta.PENDIENTE_PAGO, v.getEstado());
         verify(productos).guardar(cubierta);
+    }
+
+    // DEF-28: el doble clic en Comprar creaba dos ordenes y descontaba dos unidades
+    @Test
+    void unSegundoComprarSeguidoDevuelveLaMismaOrdenSinTocarElStock() {
+        Venta primera = new Venta(Datos.ana(), cubierta, 1, cubierta.getPrecio());
+        when(usuarios.porId(1L)).thenReturn(Optional.of(Datos.ana()));
+        when(productos.porIdBloqueado(1L)).thenReturn(Optional.of(cubierta));
+        when(ventas.pendienteRecienteDe(eq(1L), eq(1L), any())).thenReturn(Optional.of(primera));
+
+        Venta v = servicio.comprar(1L, 1L, 1);
+
+        assertSame(primera, v);
+        assertEquals(14, cubierta.getStock());
+        verify(ventas, never()).guardar(any());
+        verify(productos, never()).guardar(any());
     }
 
     @Test

@@ -36,6 +36,20 @@ public class VentaRepository {
         return Optional.ofNullable(venta);
     }
 
+    // Lectura con bloqueo: ve las ventas que otro pedido acaba de confirmar, aunque esta transaccion ya haya leido antes
+    public Optional<Venta> pendienteRecienteDe(Long usuarioId, Long productoId, LocalDateTime desde) {
+        return em.createQuery("select v from Venta v where v.usuario.id = :usuarioId and v.producto.id = :productoId"
+                        + " and v.estado = :pendiente and v.fecha >= :desde order by v.id desc", Venta.class)
+                 .setParameter("usuarioId", usuarioId)
+                 .setParameter("productoId", productoId)
+                 .setParameter("pendiente", EstadoVenta.PENDIENTE_PAGO)
+                 .setParameter("desde", desde)
+                 .setLockMode(LockModeType.PESSIMISTIC_READ)
+                 .setMaxResults(1)
+                 .getResultStream()
+                 .findFirst();
+    }
+
     public List<Venta> pendientesDePagoAntesDe(LocalDateTime limite) {
         return em.createNamedQuery("Venta.pendientesAntesDe", Venta.class)
                  .setParameter("pendiente", EstadoVenta.PENDIENTE_PAGO)

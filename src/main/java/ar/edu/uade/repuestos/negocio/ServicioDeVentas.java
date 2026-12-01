@@ -15,6 +15,8 @@ import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 import jakarta.inject.Inject;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -34,6 +36,8 @@ public class ServicioDeVentas {
     @Inject
     private UsuarioRepository usuarioRepository;
 
+    static final int SEGUNDOS_DOBLE_CLIC = 10;
+
     // Descontar stock y registrar la venta van juntos: si falla el guardado, el stock vuelve.
     // La venta queda PENDIENTE_PAGO con el stock reservado hasta que ServicioDeCobros la resuelva.
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
@@ -51,6 +55,13 @@ public class ServicioDeVentas {
 
         Producto producto = productoRepository.porIdBloqueado(productoId)
                 .orElseThrow(() -> new ReglaNegocioException("El repuesto no existe."));
+
+        // Doble clic en Comprar: el segundo pedido espera el bloqueo del producto y se lleva la misma orden
+        Optional<Venta> reciente = ventaRepository.pendienteRecienteDe(usuarioId, productoId,
+                LocalDateTime.now().minusSeconds(SEGUNDOS_DOBLE_CLIC));
+        if (reciente.isPresent()) {
+            return reciente.get();
+        }
 
         if (!producto.hayStock(cantidad)) {
             throw new ReglaNegocioException(
