@@ -25,9 +25,10 @@ HU → criterio de aceptación → casos de prueba → tests automatizados → r
 |  | **HU-04.2** Stock 0: "Sin stock" y Comprar deshabilitado | Alternativo | CP-55 | `test_6_cuenta_y_catalogo` | Pasa | reportes-e2e | - |
 |  | **HU-04.3** El promedio cuenta solo aprobadas; sin reseñas, aviso | Alternativo | CP-35, CP-56 | `ServicioDeModeracionTest`, `RepositoriosIT`, `test_6_cuenta_y_catalogo` | Pasa | reportes-e2e, reportes-pruebas, reportes-pruebas (IT) | - |
 |  | **HU-04.4** Búsqueda inexistente o ' OR '1'='1: "No hay repuestos que coincidan" | Error | CP-46 | `test_4_seguridad`, `RepositoriosIT` | Pasa | reportes-e2e, reportes-pruebas (IT) | - |
-| HU-05 Comprar un repuesto (`AUR-117`, Must) | **HU-05.1** Comprar con stock: orden pendiente de pago, baja el stock, va al checkout | Feliz | CP-01, CP-84, CP-90 | `test_1_compra`, `ServicioDeVentasTest`, `ServicioDeCobrosFlujoTest`, `test_6_cuenta_y_catalogo`, `RepositoriosIT`, `servicio flyway del compose` | Pasa | reportes-e2e, reportes-pruebas, reportes-pruebas (IT) | - |
+| HU-05 Comprar un repuesto (`AUR-117`, Must) | **HU-05.1** Comprar con stock: orden pendiente de pago, baja el stock, va al checkout; con doble clic, una sola orden | Feliz | CP-01, CP-84, CP-90, CP-95 | `test_1_compra`, `ServicioDeVentasTest`, `ServicioDeCobrosFlujoTest`, `test_6_cuenta_y_catalogo`, `RepositoriosIT`, `servicio flyway del compose` | Pasa | reportes-e2e, reportes-pruebas, reportes-pruebas (IT) | DEF-28 |
 |  | **HU-05.2** Comprar la última unidad: stock 0 | Borde | CP-09 | `ServicioDeVentasTest` | Pasa | reportes-pruebas | - |
 |  | **HU-05.3** Sin unidades o cantidad inválida: mensaje y no se crea la orden | Error | CP-10, CP-11, CP-12 | `ServicioDeVentasTest`, `RepositoriosIT` | Pasa | reportes-pruebas, reportes-pruebas (IT) | DEF-06 |
+|  | **HU-05.4** MP no responde en 5 s al comprar: aviso, la orden queda reservada y se paga después | Falla externa | CP-03 | `test_1_compra`, `ClienteMercadoPagoTest` | Pasa | reportes-e2e, reportes-pruebas | - |
 | HU-06 Pagar con Mercado Pago (`AUR-118`, Must) | **HU-06.1** Pago aprobado: orden pagada con id de pago, sin datos de tarjeta | Feliz | CP-01 | `test_1_compra`, `ServicioDeVentasTest`, `ServicioDeCobrosFlujoTest` | Pasa | reportes-e2e, reportes-pruebas | DEF-11 |
 |  | **HU-06.2** Pago rechazado: vuelve el stock | Alternativo | CP-02 | `test_1_compra`, `ServicioDeCobrosTest` | Pasa | reportes-e2e, reportes-pruebas | - |
 |  | **HU-06.3** 30 min sin pagar: reserva vencida y vuelve el stock | Alternativo | CP-06, CP-07 | `ServicioDeCobrosFlujoTest`, `RepositoriosIT` | Pasa | reportes-pruebas, reportes-pruebas (IT) | DEF-04 |
@@ -37,6 +38,7 @@ HU → criterio de aceptación → casos de prueba → tests automatizados → r
 | HU-07 Mis compras y pagar reserva (`AUR-119`, Should) | **HU-07.1** Mis compras muestra solo las órdenes propias | Feliz | CP-63 | `ServicioDeVentasTest` | Pasa | reportes-pruebas | DEF-17 |
 |  | **HU-07.2** Pagar una pendiente; si ya estaba pagada no se cobra de nuevo | Alternativo | CP-03, CP-64 | `test_1_compra`, `ClienteMercadoPagoTest`, `ServicioDeCobrosFlujoTest` | Pasa | reportes-e2e, reportes-pruebas | - |
 |  | **HU-07.3** Orden ajena en la URL: "La compra no existe." | Error | CP-42 | `test_2_devolucion`, `ServicioDeDevolucionesTest`, `ServicioDeCobrosFlujoTest` | Pasa | reportes-e2e, reportes-pruebas | - |
+|  | **HU-07.4** MP no responde en 5 s al tocar Pagar: aviso y la orden sigue reservada | Falla externa | CP-03 | `test_1_compra`, `ClienteMercadoPagoTest` | Pasa | reportes-e2e, reportes-pruebas | - |
 | HU-08 Escribir una reseña (`AUR-120`, Should) | **HU-08.1** Reseña de un repuesto comprado: queda pendiente de moderación | Feliz | CP-33, CP-81, CP-92 | `ServicioDeResenasYProductosTest`, `ResenasRecursoTest`, `test_7_api` | Pasa | reportes-e2e, reportes-pruebas | - |
 |  | **HU-08.2** Puntaje 1 y 5 sí; 0, 6 y -3 no | Borde | CP-33 | `ServicioDeResenasYProductosTest` | Pasa | reportes-pruebas | - |
 |  | **HU-08.3** Sin haber comprado o pagado: rechazada | Error | CP-34, CP-81 | `ServicioDeResenasYProductosTest`, `RepositoriosIT`, `ResenasRecursoTest`, `test_7_api` | Pasa | reportes-e2e, reportes-pruebas, reportes-pruebas (IT) | - |
@@ -59,16 +61,16 @@ HU → criterio de aceptación → casos de prueba → tests automatizados → r
 |  | **HU-11.4** Dos moderadores a la vez o ya resuelta: un solo reembolso (409 en la API) | Error | CP-28, CP-52, CP-71, CP-79, CP-80 | `DevolucionTest (parametrizado)`, `EstadoDevolucionTest`, `test_2_devolucion`, `ServicioDeModeracionTest`, `DevolucionesRecursoTest`, `test_7_api`, `ErroresDeLaApiTest` | Pasa | reportes-e2e, reportes-pruebas | DEF-20 |
 |  | **HU-11.5** Evento duplicado: reembolsa y repone una sola vez | Error | CP-14, CP-32, CP-86 | `ServicioDeReembolsosTest`, `ClienteMercadoPagoTest`, `ServicioDeVentasTest`, `MensajeriaIT`, `EventoDevolucionTest` | Pasa | reportes-pruebas, reportes-pruebas (IT) | DEF-07, DEF-22 |
 |  | **HU-11.6** Broker apagado: aviso en 5 s y no cambia nada | Falla externa | CP-30, CP-85, CP-88 | `test_3_resiliencia`, `ServicioDeModeracionTest`, `ServicioDeSaludTest`, `SaludRecursoTest`, `test_8_contrato`, `Postman` | Pasa | reportes-e2e, reportes-pruebas | DEF-02, DEF-03 |
-|  | **HU-11.7** MP caído al reembolsar: reintenta cada 10 s y al décimo DLQ | Falla externa | CP-15, CP-31 | `ServicioDeReembolsosTest`, `MensajeriaIT` | Pasa | reportes-pruebas, reportes-pruebas (IT) | DEF-05 |
+|  | **HU-11.7** MP caído al reembolsar: reintenta cada 10 s y al décimo DLQ | Falla externa | CP-15, CP-31, CP-96 | `ServicioDeReembolsosTest`, `MensajeriaIT`, `test_3_resiliencia` | Pasa | reportes-e2e, reportes-pruebas, reportes-pruebas (IT) | DEF-05 |
 | HU-12 Responsive y accesible (`AUR-124`, Should) | **HU-12.1** 360, 768 y 1280 px sin scroll horizontal ni violaciones serias de axe | Feliz | CP-49 | `test_5_accesibilidad` | Pasa | reportes-e2e | DEF-16, DEF-18, DEF-19 |
 |  | **HU-12.2** Lighthouse accesibilidad 90 o más | Alternativo | CP-57 | Manual (Lighthouse) | Pasa | captura Lighthouse | DEF-24 |
 |  | **HU-12.3** Un problema serio de accesibilidad hace fallar el CI | Error | CP-49 | `test_5_accesibilidad` | Pasa | reportes-e2e | - |
 
-Son 12 historias, 57 criterios y 94 casos de prueba. Todas las historias y todos los criterios tienen al menos un caso. 76 de los 94 casos (81 %) son negativos o de borde. El único caso manual es CP-57 (Lighthouse).
+Son 12 historias, 59 criterios y 96 casos de prueba. Todas las historias y todos los criterios tienen al menos un caso. 78 de los 96 casos (81 %) son negativos o de borde. El único caso manual es CP-57 (Lighthouse).
 
 ## Casos y su clave en el Jira
 
-CP-01 a CP-71 son `AUR-125` a `AUR-195`; CP-72 a CP-83, `AUR-221` a `AUR-232`; CP-84 es `AUR-235`; CP-85, `AUR-239`; CP-86 a CP-94, `AUR-250` a `AUR-258`. La especificación completa de cada caso (precondición, datos, pasos, esperado, prioridad, tipo y si está automatizado) está en la subtarea y en el documento de testing.
+CP-01 a CP-71 son `AUR-125` a `AUR-195`; CP-72 a CP-83, `AUR-221` a `AUR-232`; CP-84 es `AUR-235`; CP-85, `AUR-239`; CP-86 a CP-94, `AUR-250` a `AUR-258`; CP-95 y CP-96, `AUR-266` y `AUR-267`. La especificación completa de cada caso (precondición, datos, pasos, esperado, prioridad, tipo y si está automatizado) está en la subtarea y en el documento de testing.
 
 ## Requisitos de las entregas que no son historias
 
@@ -77,8 +79,9 @@ CP-01 a CP-71 son `AUR-125` a `AUR-195`; CP-72 a CP-83, `AUR-221` a `AUR-232`; C
 | El State devuelve 409 ante una transición inválida | `EstadoDevolucionTest` (las 15 transiciones inválidas), `ErroresDeLaApiTest`, `e2e/test_7_api.py` |
 | JWT y control de acceso por rol (BOLA, BFLA, JWT inválidos) | `TokensJwtTest`, `SeguridadDeLaApiTest`, `e2e/test_7_api.py` |
 | Mass assignment | `e2e/test_7_api.py::test_mass_assignment_en_la_api` (CP-92) |
+| Doble clic, volver atrás y recargar | `e2e/test_1_compra.py` (CP-01 recarga, CP-95 doble clic) |
 | Timeout de 5 s con fallback y circuit breaker | `ClienteProveedorTest`, `CircuitoDelProveedorTest`, `ClienteMercadoPagoTest`, `ClienteLLMHttpTest`, `e2e/test_3_resiliencia.py` |
-| Consumidores idempotentes y DLQ | `MensajeriaIT`, `ServicioDeReembolsosTest`, `ServicioDeVentasTest`, `ServicioDeNotificacionesTest` |
+| Consumidores idempotentes, DLQ y reproceso | `MensajeriaIT`, `ServicioDeReembolsosTest`, `ServicioDeVentasTest`, `ServicioDeNotificacionesTest`, `e2e/test_3_resiliencia.py` (DLQ y `demo/reprocesar-dlq.sh`, CP-96) |
 | Con el broker apagado no se pierden mensajes | `MensajeriaIT`, `e2e/test_3_resiliencia.py` (CP-30 y CP-85) |
 | Rollback completo si falla la mensajería en la transacción | `ServicioDeModeracionTest`, `e2e/test_3_resiliencia.py` (ADR-009) |
 | Idempotency-Key y ETag en la API | `ServicioDeSolicitudesTest`, `DevolucionesRecursoTest`, `RepositoriosIT`, `e2e/test_7_api.py` |

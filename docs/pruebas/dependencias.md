@@ -13,7 +13,7 @@ Trivy sobre la imagen `aura-app` es informativo en el CI (paso "Imagen de la app
 | Imagen base | Críticas | Altas |
 |---|---|---|
 | `wildfly:37.0.1.Final-jdk21` (hasta el 26/11) | 9 | 160 |
-| `wildfly:39.0.1.Final-2-jdk21` (desde el 26/11) | 7 | 140 |
+| `wildfly:39.0.1.Final-2-jdk21` (desde el 26/11) | 7 | 139 |
 
 Pasamos a WildFly 39.0.1: corrige la crítica de Undertow (CVE-2025-12543), que es el servidor HTTP que atiende a los usuarios. Probamos también WildFly 42.0.0, que corrige la de Netty, pero 6 E2E de mensajería y de la cookie de sesión fallan; queda para después de la entrega.
 

@@ -126,8 +126,8 @@ jobs:
       - name: Playwright
         run: |
           pip install -r e2e/requirements.txt
-          # Lo unico que baja --with-deps en este runner son fuentes: si apt no llega a Ubuntu, se sigue sin ellas
-          python -m playwright install --with-deps chromium || python -m playwright install chromium
+          # Lo unico que baja --with-deps en este runner son fuentes: si apt no llega a Ubuntu en 2 min, se sigue sin ellas
+          timeout 120 python -m playwright install --with-deps chromium || python -m playwright install chromium
 
       - name: Esperar a que la app responda
         run: |
@@ -207,8 +207,8 @@ jobs:
       - name: Playwright (para loguearse antes del escaneo)
         run: |
           pip install -r e2e/requirements.txt
-          # Lo unico que baja --with-deps en este runner son fuentes: si apt no llega a Ubuntu, se sigue sin ellas
-          python -m playwright install --with-deps chromium || python -m playwright install chromium
+          # Lo unico que baja --with-deps en este runner son fuentes: si apt no llega a Ubuntu en 2 min, se sigue sin ellas
+          timeout 120 python -m playwright install --with-deps chromium || python -m playwright install chromium
 
       - name: Esperar a que la app responda
         run: |

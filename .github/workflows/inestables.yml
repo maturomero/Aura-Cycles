@@ -46,7 +46,7 @@ jobs:
           cache-dependency-path: e2e/requirements.txt
       - run: |
           pip install -r e2e/requirements.txt
-          python -m playwright install --with-deps chromium
+          timeout 120 python -m playwright install --with-deps chromium || python -m playwright install chromium
       - name: Esperar a la app
         run: |
           for i in $(seq 1 120); do
