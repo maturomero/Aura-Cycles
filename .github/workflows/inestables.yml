@@ -72,7 +72,7 @@ jobs:
                   pass
           print(f"::notice title=Corrida ${{ matrix.corrida }}::{t} tests, {f} con falla")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: corrida-${{ matrix.corrida }}

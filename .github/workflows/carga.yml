@@ -50,7 +50,7 @@ jobs:
                   d = m[f'http_req_duration{{endpoint:{e}}}']; f = m[f'http_req_failed{{endpoint:{e}}}']
                   print(f"::notice title=Carga {e}::p95 {d['p(95)']:.0f} ms, mediana {d['med']:.0f} ms, errores {f['value']:.2%}")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: resultados-carga

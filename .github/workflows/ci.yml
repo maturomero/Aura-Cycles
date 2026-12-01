@@ -86,7 +86,7 @@ jobs:
 
       - name: Reportes
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reportes-pruebas
           path: |
@@ -179,7 +179,7 @@ jobs:
 
       - name: Reportes
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reportes-e2e
           path: |
@@ -229,7 +229,7 @@ jobs:
 
       - name: Reportes
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reportes-zap
           path: zap-reportes/
@@ -265,7 +265,7 @@ jobs:
 
       - name: Reportes
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reportes-zap-api
           path: zap-api/
