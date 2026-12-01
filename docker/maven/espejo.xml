@@ -1,0 +1,10 @@
+<!-- Espejo publico de Maven Central (Google). Se usa solo si Central responde 429 o 502 durante el build. -->
+<settings>
+  <mirrors>
+    <mirror>
+      <id>google-maven-central</id>
+      <mirrorOf>central</mirrorOf>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+    </mirror>
+  </mirrors>
+</settings>
