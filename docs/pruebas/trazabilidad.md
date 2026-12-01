@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-Versión 2.0 · 26/11/2026 · Grupo 3
+Versión 2.1 · 01/12/2026 · Grupo 3
 
 HU → criterio de aceptación → casos de prueba → tests automatizados → resultado → evidencia → defecto. Las HU, los criterios (Dado / Cuando / Entonces) y los casos están en el Jira, proyecto AUR: cada caso es una subtarea de su historia y cada defecto es un Error con la etiqueta `defecto`. La evidencia es el artefacto del run del CI sobre el tag `v1.0-testing` (`reportes-pruebas`: surefire, failsafe y JaCoCo; `reportes-e2e`: Playwright, Newman y contrato; `reportes-zap*`; `carga.yml`: k6).
 
@@ -88,6 +88,7 @@ CP-01 a CP-71 son `AUR-125` a `AUR-195`; CP-72 a CP-83, `AUR-221` a `AUR-232`; C
 | Errores en Problem Details | `ErroresDeLaApiTest`, `e2e/test_7_api.py`, `e2e/test_8_contrato.py` |
 | Contrato OpenAPI y WSDL | `e2e/test_8_contrato.py`, colección Postman, `ContratoWsdlTest` |
 | Funcionalidad de IA: inyección, fuera de dominio, fuga de datos, modelo caído | `EvaluacionIATest` (CP-91), `AIGatewayTest`, `ClienteLLMHttpTest` |
+| Análisis estático con Quality Gate | paso SonarCloud del CI (Sonar way, corta el build), SpotBugs con FindSecBugs y Checkstyle (DEF-25, DEF-29) |
 | Sin secretos en el repo | gitleaks sobre todo el historial, en el CI |
 | Dependencias sin CVE críticas o altas | Trivy en el CI |
 | Carga: p95 menor a 500 ms | `carga/carga.js` (pantallas) y `carga/carga-api.js` (API), workflow `carga.yml` |

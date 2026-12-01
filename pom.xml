@@ -33,6 +33,8 @@
     <sonar.projectKey>maturomero_Aura-Cycles</sonar.projectKey>
     <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
     <!-- Las pantallas JSF se prueban de punta a punta, no con unitarios -->
+    <!-- las fuentes woff2 son binarias: Sonar las leia como texto y avisaba por la codificacion -->
+    <sonar.exclusions>src/main/webapp/resources/fonts/**</sonar.exclusions>
     <sonar.coverage.exclusions>**/presentacion/**,**/modelo/Estado*.java,**/util/GeneradorHash.java</sonar.coverage.exclusions>
     <!-- Reglas que no aplican, revisadas una por una:
          S6813: en EJB, MDB y recursos JAX-RS la inyeccion por campo es la forma estandar de Jakarta EE
