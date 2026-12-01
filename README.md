@@ -361,13 +361,13 @@ curl -sk https://localhost:8443/repuestos/api/v1/devoluciones -H "Authorization:
 
 En docker viene prendida contra un **modelo simulado** (`MockLLM`, clasifica por palabras clave) para que la demo no dependa de una clave ni de internet. Para usar un modelo real, en un archivo `.env` al lado del `docker-compose.yml` (no se sube) y después `docker compose up -d`:
 
-Gratis, con Groq (la clave se saca en console.groq.com/keys, sin tarjeta):
+Gratis, con OpenRouter y un modelo `:free` (la clave se saca en openrouter.ai/keys):
 
 ```
-IA_URL=https://api.groq.com/openai
-IA_API_KEY=gsk_la-clave
+IA_URL=https://openrouter.ai/api
+IA_API_KEY=sk-or-la-clave
 IA_FORMATO=openai
-IA_MODELO=llama-3.3-70b-versatile
+IA_MODELO=meta-llama/llama-3.3-70b-instruct:free
 ```
 
 Pago, con Anthropic:
@@ -382,8 +382,8 @@ IA_API_KEY=la-clave
 | `IA_MODERACION` | Prende o apaga la sugerencia sin desplegar (plan de apagado) | `true` (fuera de docker, `false`) |
 | `IA_URL` | Dónde está el modelo | el simulado |
 | `IA_API_KEY` | Clave del proveedor. **Nunca en el repo** | `simulado` |
-| `IA_FORMATO` | Formato del proveedor: `anthropic` u `openai` (Groq) | `anthropic` |
-| `IA_MODELO` | Qué modelo se usa | `claude-haiku-5-5` (con `openai`, `llama-3.3-70b-versatile`) |
+| `IA_FORMATO` | Formato del proveedor: `anthropic` u `openai` (OpenRouter, Groq) | `anthropic` |
+| `IA_MODELO` | Qué modelo se usa | `claude-haiku-5-5` (con `openai` hay que indicarlo) |
 
 ---
 

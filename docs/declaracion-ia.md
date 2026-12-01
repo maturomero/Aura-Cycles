@@ -47,7 +47,7 @@ Nada se dio por bueno porque lo dijera la IA. Cada resultado se verificó corrie
 
 Ningún "cumple" de este repositorio es una afirmación de la IA: cada uno se verifica con un test ejecutado o con un reporte del CI.
 
-La moderación con IA, en la demo con `docker compose`, corre contra un **modelo simulado** que clasifica por palabras clave. Con una clave en `IA_API_KEY` usa un modelo real: Llama 3.3 70B en Groq, que es gratis, o Claude Haiku en Anthropic (ADR-007). Con el simulado, el set de evaluación prueba el gateway: el enmascarado, la barrera contra inyecciones, el contrato de la respuesta, el timeout y el fallback. La calidad del modelo real se mide corriendo el mismo set con `IA_EVAL_REAL=true`.
+La moderación con IA, en la demo con `docker compose`, corre contra un **modelo simulado** que clasifica por palabras clave. Con una clave en `IA_API_KEY` usa un modelo real: Llama 3.3 70B por OpenRouter, que es gratis, o Claude Haiku en Anthropic (ADR-007). Con el simulado, el set de evaluación prueba el gateway: el enmascarado, la barrera contra inyecciones, el contrato de la respuesta, el timeout y el fallback. La calidad del modelo real se mide corriendo el mismo set con `IA_EVAL_REAL=true`.
 
 ## 7. IA por usar
 

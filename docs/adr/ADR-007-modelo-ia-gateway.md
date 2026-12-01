@@ -16,7 +16,7 @@ Un modelo chico y barato por API (Claude Haiku 5.5, configurable con IA_MODELO),
 − Costo por llamada y dependencia de un proveedor; se mide y se puede apagar sin desplegar.
 
 ## Actualización · 01/12/2026: un segundo proveedor
-`ClienteLLMHttp` habla también el formato de chat completions de OpenAI (`IA_FORMATO=openai`), que usa Groq. Groq tiene un plan gratis, así que la demo contra un modelo real se hace con Llama 3.3 70B (`llama-3.3-70b-versatile`) sin costo; Claude Haiku sigue siendo la opción por defecto. El gateway, las defensas y el set de evaluación no cambian: es lo que esperábamos del Adapter. Los emails y teléfonos salen tapados igual, use el proveedor que use.
+`ClienteLLMHttp` habla también el formato de chat completions de OpenAI (`IA_FORMATO=openai`), que usan OpenRouter y Groq. Con OpenRouter y un modelo gratis, la demo contra un modelo real se hace con Llama 3.3 70B (`meta-llama/llama-3.3-70b-instruct:free`) sin costo; Claude Haiku sigue siendo la opción por defecto. El gateway, las defensas y el set de evaluación no cambian: es lo que esperábamos del Adapter. Los emails y teléfonos salen tapados igual, use el proveedor que use.
 
 ## Descartadas
 - Un modelo grande: más caro y lento para clasificar texto corto.
