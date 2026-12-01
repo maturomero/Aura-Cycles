@@ -42,6 +42,7 @@ class ClienteLLMHttpTest {
     @AfterEach
     void normal() {
         modelo.modo("normal");
+        System.clearProperty("IA_FORMATO");
     }
 
     private static Resena resena(String texto) {
@@ -121,6 +122,31 @@ class ClienteLLMHttpTest {
         assertFallback(gateway.sugerir(resena("Anda bien.")));
         long ms = (System.nanoTime() - inicio) / 1_000_000;
         assertTrue(ms >= 4_500 && ms < 7_500, "tardo " + ms + " ms");
+    }
+
+    // Formato OpenAI (Groq): el mismo gateway, otro proveedor. Solo cambia IA_FORMATO, no el codigo del gateway
+    @Test
+    void conFormatoOpenAIUnaOpinionNormalSeSugiereAprobar() {
+        System.setProperty("IA_FORMATO", "openai");
+        SugerenciaIA s = gateway.sugerir(resena("La uso hace dos meses para ir al trabajo todos los dias. Cambia suave, no hace ruido "
+                + "y todavia no se estiro. La instale yo mismo con el pin que trae y quedo perfecta a la primera."));
+        assertEquals("APROBAR", s.sugerencia());
+        assertTrue(s.conIA());
+    }
+
+    @Test
+    void conFormatoOpenAIUnInsultoSeSugiereRechazar() {
+        System.setProperty("IA_FORMATO", "openai");
+        SugerenciaIA s = gateway.sugerir(resena("Son unos chorros, me vendieron cualquier cosa. Una estafa total."));
+        assertEquals("RECHAZAR", s.sugerencia());
+        assertEquals("OFENSIVA", s.motivo());
+    }
+
+    @Test
+    void conFormatoOpenAISiContestaTextoLibreVaAlFallback() {
+        System.setProperty("IA_FORMATO", "openai");
+        modelo.modo("roto");
+        assertFallback(gateway.sugerir(resena("Anda bien.")));
     }
 
     private static void assertFallback(SugerenciaIA s) {
