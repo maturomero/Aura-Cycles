@@ -2,7 +2,7 @@
 
 Versión 2.0 · 26/11/2026 · Grupo 3 (García, Espinel, Ariotti, Oubiña, Romero) · QA: Matías Romero (`AUR-260`)
 
-Versión final, para la prueba del sistema sobre el tag `v1.0-final`.
+Versión final, para la prueba del sistema sobre el tag `v1.0-testing`.
 
 ## 1. Alcance
 

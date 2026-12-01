@@ -2,7 +2,7 @@
 
 Versión 2.0 · 26/11/2026 · Grupo 3
 
-HU → criterio de aceptación → casos de prueba → tests automatizados → resultado → evidencia → defecto. Las HU, los criterios (Dado / Cuando / Entonces) y los casos están en el Jira, proyecto AUR: cada caso es una subtarea de su historia y cada defecto es un Error con la etiqueta `defecto`. La evidencia es el artefacto del run del CI sobre el tag `v1.0-final` (`reportes-pruebas`: surefire, failsafe y JaCoCo; `reportes-e2e`: Playwright, Newman y contrato; `reportes-zap*`; `carga.yml`: k6).
+HU → criterio de aceptación → casos de prueba → tests automatizados → resultado → evidencia → defecto. Las HU, los criterios (Dado / Cuando / Entonces) y los casos están en el Jira, proyecto AUR: cada caso es una subtarea de su historia y cada defecto es un Error con la etiqueta `defecto`. La evidencia es el artefacto del run del CI sobre el tag `v1.0-testing` (`reportes-pruebas`: surefire, failsafe y JaCoCo; `reportes-e2e`: Playwright, Newman y contrato; `reportes-zap*`; `carga.yml`: k6).
 
 | HU | Criterio | Tipo | Casos | Tests automatizados | Resultado | Evidencia | Defecto |
 |---|---|---|---|---|---|---|---|

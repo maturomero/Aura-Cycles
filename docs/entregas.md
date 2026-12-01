@@ -41,16 +41,16 @@ Guion sugerido (todo levantado antes de entrar):
 5. La sugerencia de la IA en Reseñas pendientes y `AIGateway` en el código (3 min).
 6. La última corrida del CI con el resumen de cobertura, y `docs/pruebas/` y el manual (5 min).
 
-## Entrega final · viernes 27/11
+## Entrega final: prueba del sistema
 
-Prueba del sistema sobre el tag `v1.0-final`. QA: Matías Romero (`AUR-260`). El detalle está en el documento de testing (`Clase15_Grupo3_AuraCycles_Testing.pdf`), en `docs/pruebas/plan-de-pruebas.md` y en `docs/pruebas/trazabilidad.md`.
+Prueba del sistema sobre el tag `v1.0-testing`. QA: Matías Romero (`AUR-260`). El detalle está en el documento de testing (`Clase15_Grupo3_AuraCycles_Testing.pdf`), en `docs/pruebas/plan-de-pruebas.md` y en `docs/pruebas/trazabilidad.md`.
 
 | Condición | Cómo se verifica |
 |---|---|
 | G1 Build reproducible | Clonar y `docker compose up --build` (README, sección 2) |
-| G2 Tag `v1.0-final` en `main` antes de las 08:00 | `git tag` / Releases |
+| G2 Tag `v1.0-testing` en `main` antes de la clase | `git tag` / Releases |
 | G3 CI en verde sobre el tag | Actions: `CI` y `ZAP activo` sobre el tag |
-| G4 Plan, trazabilidad, informe de ejecución y registro de defectos | Documento de testing en Teams y `docs/pruebas/` |
+| G4 Plan, trazabilidad, informe de ejecución y registro de defectos | Documento de testing en Teams antes de las 13:30 y `docs/pruebas/` |
 | G5 Jira al día | Proyecto AUR: 94 casos (subtareas de su HU) y 27 defectos, cada uno con estado y responsable |
 | G6 Sin secretos | `docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo` |
 | G7 Demo en vivo | README, sección 3, y `./demo/api.sh` |
