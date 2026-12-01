@@ -1,5 +1,5 @@
 # Etapa 1: compila el WAR y baja el driver de MySQL
-FROM maven:3.9.11-eclipse-temurin-21 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY pom.xml checkstyle.xml ./
 COPY docker/maven/espejo.xml /root/espejo.xml
