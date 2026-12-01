@@ -18,7 +18,7 @@
     <failOnMissingWebXml>false</failOnMissingWebXml>
     <!-- Vacio por defecto: JaCoCo lo completa con su agente. Sin esto PIT falla si se corre solo -->
     <argLine></argLine>
-    <flyway.version>11.20.3</flyway.version>
+    <flyway.version>13.13.0</flyway.version>
     <!-- Migraciones a mano contra el MySQL local (Eclipse): mvn flyway:migrate -Dflyway.password=... -->
     <flyway.url>jdbc:mysql://localhost:3306/?allowPublicKeyRetrieval=true&amp;useSSL=false</flyway.url>
     <!-- Si la base no existe, Flyway la crea -->
