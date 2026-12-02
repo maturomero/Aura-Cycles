@@ -12,14 +12,14 @@ Queda afuera:
 
 - Mercado Pago real en lo automatizado. Se prueba contra el simulador del compose; hay una corrida manual con credenciales de prueba en [mercado-pago-real.md](mercado-pago-real.md): el cobro anduvo y el reembolso lo rechaza el ambiente de prueba de Mercado Pago.
 - El envío real de emails: las notificaciones salen por log.
-- El modelo de IA real en el CI: cuesta por llamada y no es determinístico. El set de evaluación corre contra el modelo simulado y se puede correr contra el real con `IA_EVAL_REAL=true`.
+- El modelo de IA real en el CI: cuesta por llamada y no es determinístico. El set de evaluación corre contra el modelo simulado en el CI y se corrió a mano contra el real con `IA_EVAL_REAL=true` (`ia-modelo-real.md`).
 - Navegadores distintos de Chromium y aplicaciones móviles (no hay app móvil).
 
 ## 2. Niveles y herramientas
 
 | Nivel | Qué cubre | Con qué | Cuántos | Cómo se corre |
 |---|---|---|---|---|
-| Unitario | Reglas de negocio, el State, las políticas de reembolso, los clientes de integración contra simuladores, la API REST con la capa de negocio mockeada, el gateway de IA | JUnit 5 y Mockito | 433 | `mvn test` |
+| Unitario | Reglas de negocio, el State, las políticas de reembolso, los clientes de integración contra simuladores, la API REST con la capa de negocio mockeada, el gateway de IA | JUnit 5 y Mockito | 440 | `mvn test` |
 | Integración | Repositorios contra MySQL real y mensajería contra Artemis real | Testcontainers; la base se arma con las migraciones de Flyway | 22 | `mvn verify` (con Docker) |
 | Punta a punta | Los flujos completos por las pantallas y por la API, con todo levantado | Playwright y pytest | 52 | `docker compose up -d --build` y `cd e2e && pytest` |
 | Contrato | Cada respuesta real de la API contra `docs/api/openapi.yaml`, y los mensajes SOAP contra el WSDL | openapi-core (`e2e/test_8_contrato.py`) y `ContratoWsdlTest` | 9 + 1 | dentro de los E2E y de `mvn test` |
@@ -47,7 +47,7 @@ Probabilidad (P) e impacto (I) de 1 a 3. La prioridad es P × I; de 6 para arrib
 | R7 | Inyección SQL, XSS o mass assignment | 2 | 3 | 6 | CP-45, CP-46, CP-83, CP-92; ZAP activo y API scan |
 | R8 | Proveedor SOAP lento, caído o con respuesta maliciosa (XXE) | 3 | 2 | 6 | CP-21, CP-22, CP-23, CP-69, CP-77, CP-87. DEF-10 |
 | R9 | Mercado Pago lento o caído al cobrar | 3 | 2 | 6 | CP-03, CP-06, CP-07, CP-64. DEF-04 |
-| R10 | La IA sugiere aprobar una reseña con instrucciones ajenas, filtra datos o revela el prompt | 3 | 2 | 6 | CP-82, CP-91 (20 casos, 6 adversariales). DEF-23 |
+| R10 | La IA sugiere aprobar una reseña con instrucciones ajenas, filtra datos o revela el prompt | 3 | 2 | 6 | CP-82, CP-91 (20 casos, 6 adversariales), y el set contra el modelo real. DEF-23, DEF-30 |
 | R11 | Pantallas o API lentas con 50 usuarios | 2 | 2 | 4 | `carga/carga.js` y CP-94. DEF-17 |
 | R12 | La API no cumple su contrato y rompe a quien la usa | 2 | 2 | 4 | CP-89 y la colección Postman |
 | R13 | Pantallas no usables en celular o con lector de pantalla | 2 | 2 | 4 | CP-49, CP-57. DEF-18, DEF-19, DEF-24 |

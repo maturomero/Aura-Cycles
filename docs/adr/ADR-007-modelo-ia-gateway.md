@@ -15,6 +15,9 @@ Un modelo chico y barato por API (Claude Haiku 5.5, configurable con IA_MODELO),
 + Si la IA falla, el moderador trabaja como siempre.
 − Costo por llamada y dependencia de un proveedor; se mide y se puede apagar sin desplegar.
 
+## Actualización · 01/12/2026: un segundo proveedor
+`ClienteLLMHttp` habla también el formato de chat completions de OpenAI (`IA_FORMATO=openai`), que usan OpenRouter y Groq. La demo contra un modelo real se hace por OpenRouter con NVIDIA Nemotron 3.5 Super (`nvidia/nemotron-3.5-super-vl:free`), con el razonamiento apagado, para que conteste el JSON directo en 1 o 2 segundos; Claude Haiku sigue siendo la opción por defecto. El gateway, las defensas y el set de evaluación no cambian: es lo que esperábamos del Adapter. Los emails y teléfonos salen tapados igual, use el proveedor que use.
+
 ## Descartadas
 - Un modelo grande: más caro y lento para clasificar texto corto.
 - Un modelo propio entrenado: no tenemos datos ni tiempo.

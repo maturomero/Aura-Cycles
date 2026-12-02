@@ -92,10 +92,12 @@ services:
       MP_BASE_URL: ${MP_BASE_URL:-http://mercadopago-mock:8089}
       AURA_URL: ${AURA_URL:-https://localhost:8443/repuestos}
       PROVEEDOR_URL: http://proveedor-mock:8090/proveedor
-      # IA prendida contra el modelo simulado. Para el modelo real: IA_URL=https://api.anthropic.com e IA_API_KEY en un .env
+      # IA prendida contra el modelo simulado. Para un modelo real, la configuracion va en un .env (ver .env.example)
       IA_MODERACION: ${IA_MODERACION:-true}
       IA_URL: ${IA_URL:-http://ia-mock:8092}
       IA_API_KEY: ${IA_API_KEY:-simulado}
+      IA_FORMATO: ${IA_FORMATO:-anthropic}
+      IA_MODELO: ${IA_MODELO:-}
       # Clave de firma de los JWT de la API. Vacia: la app genera una al arrancar
       JWT_SECRET: ${JWT_SECRET:-}
       TZ: America/Argentina/Buenos_Aires

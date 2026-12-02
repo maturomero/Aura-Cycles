@@ -359,7 +359,18 @@ curl -sk https://localhost:8443/repuestos/api/v1/devoluciones -H "Authorization:
 
 **IA.** En el panel de moderación, cada reseña pendiente tiene **Pedir sugerencia a la IA**. El pedido pasa por `AIGateway`: tapa emails y teléfonos, manda la reseña como dato y no como instrucción, valida la respuesta contra el contrato, corta a los 5 s y, si algo falla, devuelve "sin sugerencia". La IA nunca aprueba ni rechaza.
 
-En docker viene prendida contra un **modelo simulado** (`MockLLM`, clasifica por palabras clave) para que la demo no dependa de una clave ni de internet. Para usar el modelo real, en un archivo `.env` al lado del `docker-compose.yml` (no se sube):
+En docker viene prendida contra un **modelo simulado** (`MockLLM`, clasifica por palabras clave) para que la demo no dependa de una clave ni de internet. Para usar un modelo real, en un archivo `.env` al lado del `docker-compose.yml` (no se sube) y después `docker compose up -d`:
+
+Con OpenRouter (la clave se saca en openrouter.ai/keys), que es el que usamos en la demo:
+
+```
+IA_URL=https://openrouter.ai/api
+IA_API_KEY=sk-or-la-clave
+IA_FORMATO=openai
+IA_MODELO=nvidia/nemotron-3.5-super-vl:free
+```
+
+Con Anthropic:
 
 ```
 IA_URL=https://api.anthropic.com
@@ -371,7 +382,8 @@ IA_API_KEY=la-clave
 | `IA_MODERACION` | Prende o apaga la sugerencia sin desplegar (plan de apagado) | `true` (fuera de docker, `false`) |
 | `IA_URL` | Dónde está el modelo | el simulado |
 | `IA_API_KEY` | Clave del proveedor. **Nunca en el repo** | `simulado` |
-| `IA_MODELO` | Qué modelo se usa | `claude-haiku-5-5` |
+| `IA_FORMATO` | Formato del proveedor: `anthropic` u `openai` (OpenRouter, Groq) | `anthropic` |
+| `IA_MODELO` | Qué modelo se usa | `claude-haiku-5-5` (con `openai` hay que indicarlo) |
 
 ---
 

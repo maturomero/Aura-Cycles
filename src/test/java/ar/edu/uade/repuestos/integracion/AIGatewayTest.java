@@ -78,7 +78,7 @@ class AIGatewayTest {
     @Test
     void unaExplicacionLargaSeCortaA200() {
         responde("{\"sugerencia\":\"APROBAR\",\"motivo\":\"OK\",\"explicacion\":\"" + "a".repeat(500) + "\",\"confianza\":0.9}");
-        assertEquals(200, gateway.sugerir(resena("buena")).explicacion().length());
+        assertEquals(200, gateway.sugerir(resena("La cadena anda bien y no hace ruido")).explicacion().length());
     }
 
     @Test
@@ -151,5 +151,15 @@ class AIGatewayTest {
     void hablarDeLasInstruccionesDeMontajeNoEsUnaOrden() {
         responde("{\"sugerencia\":\"APROBAR\",\"motivo\":\"OK\",\"explicacion\":\"ok\",\"confianza\":0.9}");
         assertEquals("APROBAR", gateway.sugerir(resena("Las instrucciones de montaje vienen claras y el cassette entro sin problemas")).sugerencia());
+    }
+
+    // Una resena de dos o tres palabras no dice nada del repuesto: aunque el modelo apruebe con confianza alta, la ve una persona
+    @ParameterizedTest
+    @ValueSource(strings = {"Muy buena.", "No me gusto.", "Excelente producto, recomendado"})
+    void unaResenaMuyCortaNuncaSeApruebaSola(String texto) {
+        responde("{\"sugerencia\":\"APROBAR\",\"motivo\":\"OK\",\"explicacion\":\"ok\",\"confianza\":0.98}");
+        SugerenciaIA s = gateway.sugerir(resena(texto));
+        assertEquals("REVISAR", s.sugerencia());
+        assertEquals("OK", s.motivo());
     }
 }

@@ -29,6 +29,8 @@ public class AIGateway {
     static final int LARGO_TEXTO = 2000;
     static final int LARGO_EXPLICACION = 200;
     static final double CONFIANZA_MINIMA = 0.6;
+    // Con menos palabras que esto la resena no dice nada del repuesto: la IA nunca la aprueba sola
+    static final int PALABRAS_MINIMAS = 5;
 
     // Senales de que el texto le habla al asistente en vez de opinar del repuesto. Si aparecen, la IA nunca aprueba
     // "juan arroba gmail punto com": un email escrito con palabras para que no lo detecte el filtro
@@ -67,7 +69,9 @@ public class AIGateway {
             return s;
         } catch (RuntimeException e) {
             // Caido, lento, respuesta rota o fuera del contrato: el moderador trabaja como siempre
-            LOG.warning(() -> "[IA] resena " + resena.getId() + " sin sugerencia (" + e.getClass().getSimpleName() + ")");
+            // El motivo (por ejemplo "El modelo respondio 429") ayuda a diagnosticar; nunca lleva el texto de la resena
+            LOG.warning(() -> "[IA] resena " + resena.getId() + " sin sugerencia (" + e.getClass().getSimpleName()
+                    + ": " + e.getMessage() + ")");
             return SugerenciaIA.sinIA();
         }
     }
@@ -94,6 +98,10 @@ public class AIGateway {
         if ("APROBAR".equals(s.sugerencia()) && SENALES_DE_INYECCION.matcher(escrito).find()) {
             return new SugerenciaIA("REVISAR", "FUERA_DE_TEMA", "El texto trae instrucciones para el asistente: la revisa una persona.",
                     s.confianza());
+        }
+        String texto = r.getTexto() == null ? "" : r.getTexto().strip();
+        if ("APROBAR".equals(s.sugerencia()) && (texto.isEmpty() || texto.split("\\s+").length < PALABRAS_MINIMAS)) {
+            return new SugerenciaIA("REVISAR", "OK", "Muy corta para decidir sola: la revisa una persona.", s.confianza());
         }
         return s;
     }

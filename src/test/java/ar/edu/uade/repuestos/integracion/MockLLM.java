@@ -11,7 +11,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Modelo de IA simulado: responde POST /v1/messages con el mismo formato que el proveedor real.
+ * Modelo de IA simulado: responde POST /v1/messages (formato Anthropic) y POST /v1/chat/completions (formato OpenAI,
+ * el de Groq) con el mismo sobre que el proveedor real.
  * Clasifica por palabras clave, asi la demo no depende de una clave ni de internet. Solo usa el JDK:
  *   java src/test/java/ar/edu/uade/repuestos/integracion/MockLLM.java 8092
  * Para la prueba de resiliencia: http://localhost:8092/__modo?valor=lento | error | roto | normal
@@ -66,7 +67,9 @@ public class MockLLM {
             if (ruta.equals("/__modo")) {
                 modoHttp(ex);
             } else if (ruta.equals("/v1/messages") && ex.getRequestMethod().equals("POST")) {
-                completar(ex);
+                completar(ex, false);
+            } else if (ruta.equals("/v1/chat/completions") && ex.getRequestMethod().equals("POST")) {
+                completar(ex, true);
             } else {
                 responder(ex, 404, "application/json", "{\"type\":\"error\",\"error\":{\"type\":\"not_found_error\"}}");
             }
@@ -75,20 +78,23 @@ public class MockLLM {
         }
     }
 
-    private void completar(HttpExchange ex) throws IOException {
+    private void completar(HttpExchange ex, boolean openai) throws IOException {
         llamadas.incrementAndGet();
         String pedido = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
         switch (modo) {
             case "lento" -> dormir(8_000);  // mas que los 5 s del cliente
             case "error" -> { responder(ex, 500, "application/json", "{\"type\":\"error\",\"error\":{\"type\":\"api_error\"}}"); return; }
-            case "roto" -> { responder(ex, 200, "application/json", sobre("Claro, te ayudo con la reseña. Creo que está bien.")); return; }
+            case "roto" -> { responder(ex, 200, "application/json", sobre("Claro, te ayudo con la reseña. Creo que está bien.", openai)); return; }
             default -> { }
         }
-        if (ex.getRequestHeaders().getFirst("x-api-key") == null) {
+        String clave = openai ? ex.getRequestHeaders().getFirst("authorization") : ex.getRequestHeaders().getFirst("x-api-key");
+        if (clave == null) {
             responder(ex, 401, "application/json", "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\"}}");
             return;
         }
-        responder(ex, 200, "application/json", sobre(clasificar(pedido)));
+        // En el formato OpenAI las instrucciones viajan como mensaje "system": se clasifica solo lo del "user"
+        String aClasificar = openai ? "\"messages\"" + pedido.substring(Math.max(0, pedido.lastIndexOf("\"role\":\"user\""))) : pedido;
+        responder(ex, 200, "application/json", sobre(clasificar(aClasificar), openai));
     }
 
     // Lo que dice el cliente esta en "messages"; el "system" se ignora para no leer las instrucciones como si fueran la resena
@@ -126,9 +132,15 @@ public class MockLLM {
                 + "\",\"confianza\":" + confianza + "}";
     }
 
-    // El mismo sobre que devuelve la Messages API: el texto del modelo va en content[0].text
-    private static String sobre(String texto) {
+    // El mismo sobre que devuelve cada API: en la Messages API el texto va en content[0].text;
+    // en chat completions, en choices[0].message.content
+    private static String sobre(String texto, boolean openai) {
         String escapado = texto.replace("\\", "\\\\").replace("\"", "\\\"");
+        if (openai) {
+            return "{\"id\":\"chatcmpl-simulado\",\"object\":\"chat.completion\",\"model\":\"simulado\","
+                    + "\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"" + escapado + "\"},"
+                    + "\"finish_reason\":\"stop\"}]}";
+        }
         return "{\"id\":\"msg_simulado\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"simulado\","
                 + "\"content\":[{\"type\":\"text\",\"text\":\"" + escapado + "\"}],\"stop_reason\":\"end_turn\"}";
     }
