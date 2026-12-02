@@ -36,9 +36,7 @@ public class ClienteLLMHttp implements ClienteLLM {
             }
             try (JsonReader lector = Json.createReader(new StringReader(r.body()))) {
                 JsonObject json = lector.readObject();
-                return openai
-                        ? json.getJsonArray("choices").getJsonObject(0).getJsonObject("message").getString("content")
-                        : json.getJsonArray("content").getJsonObject(0).getString("text");
+                return openai ? textoOpenAI(json) : json.getJsonArray("content").getJsonObject(0).getString("text");
             }
         } catch (java.io.IOException e) {
             throw new IllegalStateException("El modelo no respondio", e);
@@ -66,22 +64,36 @@ public class ClienteLLMHttp implements ClienteLLM {
                 .build();
     }
 
+    // Un modelo que "piensa" puede gastar los tokens en el razonamiento y devolver content en null
+    static String textoOpenAI(JsonObject json) {
+        JsonObject eleccion = json.getJsonArray("choices").getJsonObject(0);
+        JsonObject mensaje = eleccion.getJsonObject("message");
+        if (mensaje == null || mensaje.isNull("content")) {
+            throw new IllegalStateException("El modelo no devolvio texto (finish_reason=" + eleccion.getString("finish_reason", "?") + ")");
+        }
+        return mensaje.getString("content");
+    }
+
     // Las instrucciones van como mensaje "system" y la resena como "user"; json_object obliga a responder solo el JSON
     private static HttpRequest pedidoOpenAI(String instrucciones, String datos, String clave) {
-        String cuerpo = Json.createObjectBuilder()
-                .add("model", Config.valor("IA_MODELO", "llama-3.3-70b-versatile"))
+        String url = Config.valor("IA_URL", "https://openrouter.ai/api");
+        var cuerpo = Json.createObjectBuilder()
+                .add("model", Config.valor("IA_MODELO", "nvidia/nemotron-3.5-super-vl:free"))
                 .add("max_tokens", 200)
                 .add("temperature", 0)
                 .add("response_format", Json.createObjectBuilder().add("type", "json_object"))
                 .add("messages", Json.createArrayBuilder()
                         .add(Json.createObjectBuilder().add("role", "system").add("content", instrucciones))
-                        .add(Json.createObjectBuilder().add("role", "user").add("content", datos)))
-                .build().toString();
-        return HttpRequest.newBuilder(URI.create(Config.valor("IA_URL", "https://api.groq.com/openai") + "/v1/chat/completions"))
+                        .add(Json.createObjectBuilder().add("role", "user").add("content", datos)));
+        if (url.contains("openrouter.ai")) {
+            // Parametro propio de OpenRouter: sin razonamiento el modelo contesta directo el JSON y en menos tiempo
+            cuerpo.add("reasoning", Json.createObjectBuilder().add("enabled", false));
+        }
+        return HttpRequest.newBuilder(URI.create(url + "/v1/chat/completions"))
                 .timeout(TIMEOUT)
                 .header("content-type", "application/json")
                 .header("authorization", "Bearer " + clave)
-                .POST(HttpRequest.BodyPublishers.ofString(cuerpo))
+                .POST(HttpRequest.BodyPublishers.ofString(cuerpo.build().toString()))
                 .build();
     }
 

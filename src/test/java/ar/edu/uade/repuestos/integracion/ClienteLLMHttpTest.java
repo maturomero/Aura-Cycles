@@ -149,6 +149,17 @@ class ClienteLLMHttpTest {
         assertFallback(gateway.sugerir(resena("Anda bien.")));
     }
 
+    // Un modelo que razona puede cortar por largo sin texto: falla con el motivo, y el gateway usa el fallback
+    @Test
+    void siElModeloNoDevuelveTextoFallaConElMotivo() {
+        jakarta.json.JsonObject sinTexto = jakarta.json.Json.createReader(new java.io.StringReader(
+                "{\"choices\":[{\"finish_reason\":\"length\",\"message\":{\"role\":\"assistant\",\"content\":null}}]}"))
+                .readObject();
+        IllegalStateException e = org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.class,
+                () -> ClienteLLMHttp.textoOpenAI(sinTexto));
+        assertTrue(e.getMessage().contains("finish_reason=length"));
+    }
+
     private static void assertFallback(SugerenciaIA s) {
         assertEquals("REVISAR", s.sugerencia());
         assertEquals("SIN_IA", s.motivo());
