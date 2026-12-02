@@ -3,7 +3,7 @@
   "private": true,
   "description": "Herramientas de linea de comandos que usa el CI (duplicacion y pruebas de la API)",
   "devDependencies": {
-    "jscpd": "4.0.5",
+    "jscpd": "4.3.0",
     "newman": "6.2.3"
   }
 }
