@@ -13,7 +13,7 @@ import java.time.Duration;
 
 // Cliente HTTP del modelo. La clave sale de IA_API_KEY (nunca en el repo); sin clave, falla y el gateway usa el fallback.
 // IA_FORMATO elige el formato del proveedor: "anthropic" (Messages API, por defecto) u "openai" (chat completions,
-// por ejemplo Groq, que tiene plan gratis). Con IA_URL apuntando al MockLLM se usa el modelo simulado (asi viene en docker)
+// por ejemplo OpenRouter o Groq). Con IA_URL apuntando al MockLLM se usa el modelo simulado (asi viene en docker)
 @Dependent
 public class ClienteLLMHttp implements ClienteLLM {
 

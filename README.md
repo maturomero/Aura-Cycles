@@ -361,7 +361,7 @@ curl -sk https://localhost:8443/repuestos/api/v1/devoluciones -H "Authorization:
 
 En docker viene prendida contra un **modelo simulado** (`MockLLM`, clasifica por palabras clave) para que la demo no dependa de una clave ni de internet. Para usar un modelo real, en un archivo `.env` al lado del `docker-compose.yml` (no se sube) y después `docker compose up -d`:
 
-Gratis, con OpenRouter y un modelo `:free` (la clave se saca en openrouter.ai/keys):
+Con OpenRouter (la clave se saca en openrouter.ai/keys), que es el que usamos en la demo:
 
 ```
 IA_URL=https://openrouter.ai/api
@@ -370,7 +370,7 @@ IA_FORMATO=openai
 IA_MODELO=nvidia/nemotron-3.5-super-vl:free
 ```
 
-Pago, con Anthropic:
+Con Anthropic:
 
 ```
 IA_URL=https://api.anthropic.com
