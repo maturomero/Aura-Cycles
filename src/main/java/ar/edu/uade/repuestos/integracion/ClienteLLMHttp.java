@@ -27,7 +27,7 @@ public class ClienteLLMHttp implements ClienteLLM {
         if (clave == null) {
             throw new IllegalStateException("Falta IA_API_KEY");
         }
-        boolean openai = "openai".equalsIgnoreCase(Config.valor("IA_FORMATO", "anthropic"));
+        boolean openai = "openai".equals(Config.valor("IA_FORMATO", "anthropic").strip());
         HttpRequest pedido = openai ? pedidoOpenAI(instrucciones, datos, clave) : pedidoAnthropic(instrucciones, datos, clave);
         try {
             HttpResponse<String> r = http.send(pedido, HttpResponse.BodyHandlers.ofString());
