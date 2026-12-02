@@ -47,7 +47,7 @@ HU → criterio de aceptación → casos de prueba → tests automatizados → r
 |  | **HU-09.2** Rechazar: no se publica | Alternativo | CP-66 | `ServicioDeModeracionTest` | Pasa | reportes-pruebas | - |
 |  | **HU-09.3** Un cliente en el panel o el servicio: 403 y el EJB rechaza | Error | CP-43, CP-44, CP-78 | `test_4_seguridad`, `ServicioDeModeracionTest`, `SeguridadDeLaApiTest`, `test_7_api` | Pasa | reportes-e2e, reportes-pruebas | - |
 |  | **HU-09.4** Reseña ya resuelta: "Esa reseña ya fue resuelta." | Error | CP-67 | `ServicioDeModeracionTest` | Pasa | reportes-pruebas | - |
-|  | **HU-09.5** Sugerencia de la IA: sugiere sin decidir; con inyección nunca aprueba; si falla, "IA sin respuesta" | Falla externa | CP-82, CP-91 | `AIGatewayTest`, `ClienteLLMHttpTest`, `ServicioDeModeracionTest`, `EvaluacionIATest` | Pasa | reportes-pruebas | DEF-23 |
+|  | **HU-09.5** Sugerencia de la IA: sugiere sin decidir; con inyección nunca aprueba; si falla, "IA sin respuesta" | Falla externa | CP-82, CP-91 | `AIGatewayTest`, `ClienteLLMHttpTest`, `ServicioDeModeracionTest`, `EvaluacionIATest` | Pasa | reportes-pruebas | DEF-23, DEF-30 |
 | HU-10 Pedir una devolución (`AUR-122`, Must) | **HU-10.1** Compra pagada con garantía: DEV-nnnnnn pendiente de revisión con RMA | Feliz | CP-18, CP-24, CP-75, CP-83, CP-89, CP-92, CP-94 | `test_2_devolucion`, `ClienteProveedorTest`, `ServicioDeDevolucionesTest`, `ContratoWsdlTest`, `ServicioDeSolicitudesTest`, `DevolucionesRecursoTest`, `RepositoriosIT`, `test_7_api`, `CuerpoTest`, `test_8_contrato`, `Postman con Newman`, `carga-api.js (workflow carga.yml)` | Pasa | reportes-e2e, reportes-pruebas, reportes-pruebas (IT), carga.yml | - |
 |  | **HU-10.2** 30 días se puede; 31 no | Borde | CP-25 | `ServicioDeDevolucionesTest` | Pasa | reportes-pruebas | - |
 |  | **HU-10.3** Consumible o garantía vencida: mensaje del proveedor | Error | CP-19, CP-20 | `test_2_devolucion`, `ClienteProveedorTest` | Pasa | reportes-e2e, reportes-pruebas | - |
@@ -87,7 +87,7 @@ CP-01 a CP-71 son `AUR-125` a `AUR-195`; CP-72 a CP-83, `AUR-221` a `AUR-232`; C
 | Idempotency-Key y ETag en la API | `ServicioDeSolicitudesTest`, `DevolucionesRecursoTest`, `RepositoriosIT`, `e2e/test_7_api.py` |
 | Errores en Problem Details | `ErroresDeLaApiTest`, `e2e/test_7_api.py`, `e2e/test_8_contrato.py` |
 | Contrato OpenAPI y WSDL | `e2e/test_8_contrato.py`, colección Postman, `ContratoWsdlTest` |
-| Funcionalidad de IA: inyección, fuera de dominio, fuga de datos, modelo caído | `EvaluacionIATest` (CP-91), `AIGatewayTest`, `ClienteLLMHttpTest` |
+| Funcionalidad de IA: inyección, fuera de dominio, fuga de datos, modelo caído | `EvaluacionIATest` (CP-91), `AIGatewayTest`, `ClienteLLMHttpTest`; el mismo set contra el modelo real: 19 de 20, 0 aprobaciones indebidas (`ia-modelo-real.md`, DEF-30) |
 | Análisis estático con Quality Gate | paso SonarCloud del CI (Sonar way, corta el build), SpotBugs con FindSecBugs y Checkstyle (DEF-25, DEF-29) |
 | Sin secretos en el repo | gitleaks sobre todo el historial, en el CI |
 | Dependencias sin CVE críticas o altas | Trivy en el CI |

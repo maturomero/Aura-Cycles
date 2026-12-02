@@ -27,7 +27,7 @@ Guion sugerido para los 30 minutos: levantar (ya levantado antes de entrar), rec
 | Con el broker apagado no se pierden mensajes | Listo | `docker compose stop artemis` y aprobar: no se aprueba nada (la publicación es XA). Con un consumidor caído, el mensaje espera (suscripción durable). Un mensaje pendiente sobrevive al reinicio del broker: journal en el volumen `artemis-datos` (CP-85, `AUR-238`) |
 | Idempotency-Key y ETag en la API | Listo | `POST /devoluciones` y `GET`/`PATCH /devoluciones/{id}`; `./demo/api.sh`, pasos 2, 3 y 5 |
 | Errores en Problem Details | Listo | `api/ErroresDeLaApi` |
-| La IA funcionando a través de su gateway | Listo con el modelo simulado | Panel de moderación → "Pedir sugerencia a la IA". Para mostrarla con el modelo real hace falta `IA_API_KEY` en un `.env` |
+| La IA funcionando a través de su gateway | Listo, con el modelo real | Panel de moderación → "Pedir sugerencia a la IA", con el `.env` de OpenRouter (README, sección IA). Evaluación contra el modelo real: 19 de 20 y 0 aprobaciones indebidas (`docs/pruebas/ia-modelo-real.md`) |
 | Pipeline de CI con reporte de cobertura | Listo, corre en cada PR | `.github/workflows/ci.yml`; el reporte de JaCoCo queda como artefacto (`reportes-pruebas`) y en el resumen de la corrida. Al 19/11: 413 tests sin fallas, negocio 97 % de líneas y 93 % de ramas, modelo 92 % y 97 %, mutación 94 % |
 | Plan de pruebas y matriz de trazabilidad, primera versión | Listo | `docs/pruebas/` |
 | Manual de usuario, primera versión | Listo | `docs/manual-de-usuario.md` |
@@ -70,6 +70,7 @@ Lo que marcó la devolución de la 2.ª entrega y dónde quedó:
 | DC4 Cifras | Todas de una sola corrida del CI |
 | Q3 SonarCloud | Paso del CI con espera del Quality Gate |
 | SG10 Dependabot | `.github/dependabot.yml` |
+| IA con el modelo real | `docs/pruebas/ia-modelo-real.md`: 19 de 20, 0 aprobaciones indebidas (DEF-30) |
 
 Guion de la demo: el de la sección siguiente.
 
@@ -83,7 +84,7 @@ Prueba del sistema sobre el tag `v1.0-testing`. QA: Matías Romero (`AUR-260`). 
 | G2 Tag `v1.0-testing` en `main` antes de la entrega final (viernes 4/12) | `git tag` / Releases |
 | G3 CI en verde sobre el tag | Actions: `CI` (con el Quality Gate de SonarCloud) y `ZAP activo` sobre el tag |
 | G4 Plan, trazabilidad, informe de ejecución y registro de defectos | Documento de testing en Teams el viernes 4/12 antes de las 13:30 y `docs/pruebas/` |
-| G5 Jira al día | Proyecto AUR: 96 casos (subtareas de su HU) y 29 defectos, cada uno vinculado a su HU, cada uno con estado y responsable |
+| G5 Jira al día | Proyecto AUR: 96 casos (subtareas de su HU) y 30 defectos, cada uno vinculado a su HU, cada uno con estado y responsable |
 | G6 Sin secretos | `docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo` |
 | G7 Demo en vivo | README, sección 3, y `./demo/api.sh` |
 | G8 Declaración de uso de IA | `docs/declaracion-ia.md` y sección 7 del documento de testing |
