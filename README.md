@@ -367,7 +367,7 @@ Gratis, con OpenRouter y un modelo `:free` (la clave se saca en openrouter.ai/ke
 IA_URL=https://openrouter.ai/api
 IA_API_KEY=sk-or-la-clave
 IA_FORMATO=openai
-IA_MODELO=meta-llama/llama-3.3-70b-instruct:free
+IA_MODELO=nvidia/nemotron-3.5-super-vl:free
 ```
 
 Pago, con Anthropic:
